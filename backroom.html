@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velkommen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="fade"></div>
+
+    <div id="inventory">
+        <h3>Inventory</h3>
+        <ul id="inventoryList"></ul>
+    </div>
+
+    <a href="room1.html" id="room1" class="back">Back</a>
+
+    <div id="ost">
+        <audio id="codeUnlocked">
+            <source src="code unlocked.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="fridge" autoplay loop>
+            <source src="ambience bass.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+
+
+    <div id="dialogueBox" onclick="advanceDialogue()">
+        <p id="dialogueText"></p>
+
+        <div id="choices" style="display:none;">
+            <button id="choiceA"></button>
+            <button id="choiceB"></button>
+        </div>
+    </div>
+
+
+
+    <div class="pictureSarah">
+        <img id="sarahChained" src="sarahChained.png" style="display:block;">
+        <img id="sarahLookDown" src="sarahLookDown.png" style="display:none;">
+        <img id="sarahLook" src="sarahLook.png" style="display:none;">
+        <img id="sarahRoom" src="sarahRoom.png" style="display:none;">
+        <img id="index" src="index.jpg" style="display:none;">
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>

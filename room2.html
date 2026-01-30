@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velkommen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="fade"></div>
+
+    <div id="krokoSpill">
+        <div id="krokobox">
+            <span id="tall1" class="numL">9</span>
+
+            <input onsubmit="submitKroko(this)" type="text" class="krokoInput" id="krokoInput" placeholder="?" maxlength="1"></input>
+
+            <span id="tall2" class="numR">8</span>
+
+            <button id="krokoButton" onclick="submitKroko(this)">Submit</button>
+            <span id="krokoText"></span>
+            <span id="krokoRound"></span>
+        </div>
+    </div>
+
+    <a href="hallway.html" class="back">Back</a>
+
+
+
+    <div id="ost">
+        <audio id="oldMovieProjector" autoplay loop>
+            <source src="Old Movie Projector.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

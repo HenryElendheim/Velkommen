@@ -1,0 +1,779 @@
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: black;
+            color: white;
+        }
+
+        .back {
+            position: absolute;
+            top: 90%;
+            left: 10%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 2em;
+            text-decoration: none;
+        }
+
+        .velkommen {
+            position: absolute;
+            top: 75%;
+            left: 65%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.3em;
+        }
+
+        #resetGame {
+            position: absolute;
+            top: 90%;
+            left: 20%;
+            transform: translate(-50%, -50%);
+            font-size: 1em;
+            background: rgba(46, 46, 46, 0.295);
+            color: white;
+            border: 0px solid;
+            padding: 1% 1% 1%;
+            cursor: pointer;
+
+            /* It needs z-index 1 to be above the Velkommen link.*/
+            z-index: 1;
+        }
+
+
+
+
+
+
+        /* Fade when you enter rooms */
+        #fade {
+            position: fixed;
+            inset: 0;
+            background: black;
+            z-index: 100;
+            pointer-events: none;
+
+            opacity: 1;
+            transition: opacity 0.8s ease;
+        }
+
+        #fade.hidden {
+            opacity: 0;
+        }
+
+
+
+
+
+
+
+        /* Inventory HUD */
+        #inventory {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            font-family: Arial, Helvetica, sans-serif;
+            border: 1px solid white;
+            width: 230px;
+        }
+
+        #inventory ul {
+            text-decoration: none;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+
+
+
+
+        .room1 {
+            position: absolute;
+            top: 50%;
+            left: 82%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1em;
+            text-decoration: none;
+        }
+
+
+        .room2 {
+            position: absolute;
+            top: 45%;
+            left: 38%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1em;
+            text-decoration: none;
+        }
+
+
+        .mirror {
+            position: absolute;
+            top: 42%;
+            left: 59%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1em;
+            text-decoration: none;
+        }
+
+        .backroom {
+            position: absolute;
+            top: 42%;
+            left: 35%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1em;
+            text-decoration: none;
+        }
+
+
+
+
+
+
+
+
+        /* Bedroom stuff */
+        .bedroom {
+            position: absolute;
+            top: 45%;
+            left: 32%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1em;
+            text-decoration: none;
+        }
+
+        .interactable {
+            position: absolute;
+            top: 77%;
+            left: 13.5%;
+            color: white;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .safe {
+            position: absolute;
+            top: 36%;
+            left: 60.3%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1em;
+            text-decoration: none;
+        }
+
+        #journalBox {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 20px;
+            font-family: monospace;
+            z-index: 2;
+        }
+
+        .pictureJournal img {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            width: 100vw;
+            height: 100vh;
+
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        #safeMessage {
+            position: fixed;
+            top: 65%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            padding: 20px;
+            font-size: 30px;
+            font-family: monospace;
+        }
+
+
+
+
+
+
+        /* krokospill */
+        .numR {
+            position: fixed;
+            top: 55%;
+            left: 50%;
+
+            text-align: center;
+            display: flex;
+            opacity: 0.9;
+        }
+
+        .numL {
+            position: fixed;
+            top: 45%;
+            left: 50%;
+
+            text-align: center;
+            display: flex;
+            opacity: 0.9;
+        }
+
+        .krokoInput {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+
+            background: #111;
+            border: 2px solid #444;
+            border-radius: 6px;
+
+            width: 5vh;
+
+            color: white;
+            font-size: 26px;
+            text-align: center;
+        }
+
+        .krokoInput::placeholder {
+            color: #666;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        .darkhallway {
+            position: absolute;
+            top: 47%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1em;
+            text-decoration: none;
+        }
+
+        a {
+            position: absolute;
+            top: 50%;
+            left: 49%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1em;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+
+
+
+
+
+
+        /* code input box */
+        #password {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            padding: 10px;
+            font-size: 1.2em;
+            border: 2px solid #555;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            text-align: center;
+        }
+
+        .passwordTextAbove {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.2em;
+        }
+
+        #message {
+            position: absolute;
+            top: 65%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2em;
+            height: 30px;
+            color: white;
+        }
+
+        input {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1em;
+        }
+
+
+
+
+
+
+
+        /* Room behind the mirror game code (good) */
+        .inspectables {
+            position: absolute;
+            top: 30%;
+            left: 10%;
+            color: white;
+            font-family: monospace;
+            font-size: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .inspect {
+            cursor: pointer;
+            opacity: 0.85;
+        }
+
+        .inspect:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .door {
+            color: #c98cff;
+        }
+
+        #inspectBox {
+            position: fixed;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            padding: 20px;
+            background: rgba(20, 20, 20, 0.9);
+            color: white;
+            font-family: monospace;
+            font-size: 22px;
+            z-index: 10;
+        }
+
+        #inspectBox .hint {
+            margin-top: 10px;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+        /* Mirror Clicker game */
+        #mirror {
+            width: 35%;
+            height: 90%;
+            margin: 40px 33% 0px auto;
+            position: relative;
+            background: black hidden;
+            border: 2px solid black hidden;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            line-height: 250px;
+        }
+
+        #playArea {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        #target {
+            position: absolute;
+            left: 50%;
+            top: 37%;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(175, 66, 66, 0.185);
+            transform: translateX(-50%);
+        }
+
+        #circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 3px solid red;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+
+        /* Add cracked mirror when ive drawn it */
+        .crack {
+            background-image: url("crack.png");
+        }
+
+        #hud {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-family: monospace;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        #hud span {
+            display: block;
+            opacity: 0.85;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        /* Backroom Speech bubble */
+
+        /* Hide dialogue + Sarah by default */
+        #dialogueBox,
+        #sarahChained,
+        #sarahLook,
+        #sarahLookDown,
+        #sarahRoom {
+            display: none;
+        }
+
+
+        #dialogueBox {
+            position: fixed;
+            top: 75%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 20%;
+            padding: 15px;
+            background: rgba(63, 23, 109, 0.8);
+            color: white;
+            font-size: 28px;
+            font-family: monospace;
+            display: block;
+
+            /* the z-index makes it so that the text appears over the backrgound image */
+            z-index: 1;
+
+            /* prevents selection thingy */
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+
+        #choices button {
+            background: rgb(19, 17, 58);
+            color: white;
+            border: 0px solid;
+            padding: 1% 10% 1%;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+
+
+
+        .pictureSarah {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .pictureSarah img {
+            max-width: 90vw;
+            max-height: 90vh;
+
+            width: auto;
+            height: auto;
+        }
+
+
+
+
+
+
+
+
+
+
+        /* Boss fight */
+        #bossHUD {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-family: monospace;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        #attackCircle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 0, 0, 0.6);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            cursor: pointer;
+            display: none;
+            z-index: 1;
+        }
+
+        .attackCircle {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+
+
+        #bossDialogueBox {
+            display: block;
+            position: fixed;
+            top: 70%;
+            left: 50%;
+            width: 70%;
+            height: 20%;
+            transform: translateX(-50%);
+            background: rgba(50, 0, 0, 0.9);
+            color: #fff;
+            padding: 20px 50px 20px;
+            border-radius: 8px;
+            max-width: 80%;
+            font-size: 28px;
+            font-family: monospace;
+            z-index: 1;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+
+
+        #bossChoices button {
+            margin: 5px;
+            padding: 10px 15px;
+            background: darkred;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #bossChoices button:hover {
+            background: red;
+        }
+
+        #bossHUD {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(78, 0, 0, 0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-align: center;
+            z-index: 1;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        #attackCircle {
+            margin: 20px auto;
+        }
+
+        #startBattle button {
+            margin: 200px;
+        }
+
+
+
+
+
+        /* Timer */
+        #timer {
+            position: fixed;
+            color: white;
+            top: 65%;
+            left: 50%;
+            font-size: 20px;
+            font-style: italic;
+        }
+
+
+
+        /* Panic Animations */
+        @keyframes shake {
+            0% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            25% {
+                transform: translateX(-50.2%) translateY(-2px);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(0px);
+            }
+
+            75% {
+                transform: translateX(-49.8%) translateY(2px);
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @keyframes pulseColor {
+            0% {
+                background: rgba(41, 0, 0, 0.9);
+                box-shadow: 0 0 5px rgba(255, 0, 0, 0.2);
+            }
+
+            50% {
+                background: rgba(125, 0, 0, 0.6);
+                box-shadow: 0 0 25px rgba(255, 0, 0, 0.226);
+            }
+
+            100% {
+                background: rgba(41, 0, 0, 0.9);
+                box-shadow: 0 0 5px rgba(255, 0, 0, 0.2);
+            }
+        }
+
+        @keyframes pulseColorMid {
+            0% {
+                background: rgba(41, 0, 0, 0.9);
+                box-shadow: 0 0 5px rgba(255, 0, 0, 0.2);
+            }
+
+            50% {
+                background: rgba(125, 0, 0, 0.6);
+                box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+            }
+
+            100% {
+                background: rgba(41, 0, 0, 0.9);
+                box-shadow: 0 0 5px rgba(255, 0, 0, 0.2);
+            }
+        }
+
+        @keyframes pulseColorFast {
+            0% {
+                background: rgb(41, 0, 0);
+                box-shadow: 0 0 5px rgba(255, 0, 0, 0.2);
+            }
+
+            50% {
+                background: rgb(125, 0, 0);
+                box-shadow: 0 0 25px rgba(255, 0, 0, 0.938);
+            }
+
+            100% {
+                background: rgb(41, 0, 0);
+                box-shadow: 0 0 5px rgba(255, 0, 0, 0.2);
+            }
+        }
+
+
+        /* Active panic states + Pulse color + Shake speeds */
+        .panic-shake-slow {
+            animation: shake 2s infinite, pulseColor 1s infinite;
+        }
+
+        .panic-shake-mid {
+            animation: shake 1s infinite, pulseColorMid 0.5s infinite;
+        }
+
+        .panic-shake-fast {
+            animation: shake 0.75s infinite, pulseColorFast 0.5s infinite;
+        }

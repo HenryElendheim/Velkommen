@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velkommen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="fade"></div>
+
+    <div id="inventory">
+        <h3>Inventory</h3>
+        <ul id="inventoryList"></ul>
+    </div>
+
+    <div id="therapyRoom">
+        <div class="inspectables">
+            <span class="inspect" data-id="bookshelf" onclick="inspectItem(this)">Bookshelf</span>
+            <span class="inspect" data-id="fridgeNote" onclick="inspectItem(this)">Note on the fridge</span>
+            <span class="inspect" data-id="floor" onclick="inspectItem(this)">Scratched floor</span>
+            <span class="inspect door" data-id="hiddenDoor" onclick="inspectItem(this)">Hidden door</span>
+        </div>
+
+        <div id="inspectBox" style="display:none;" onclick="closeInspect(this)">
+            <p id="inspectText"></p>
+            <p class="hint">(click to close)</p>
+        </div>
+
+    </div>
+
+
+    <a href="darkhallway.html" class="back">Back</a>
+
+
+
+
+    <div id="ost">
+        <audio id="fridge" autoplay loop>
+            <source src="fridge2.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="thudSound">
+            <source src="thud.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="dingSound">
+            <source src="ding.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="codeUnlocked">
+            <source src="code unlocked.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>

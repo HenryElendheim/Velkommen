@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velkommen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="fade"></div>
+    <div id="timer">00:00</div>
+
+    <div id="bossFight">
+
+
+        <div id="bossDialogueBox" onclick="showLine(this)">
+            <p id="bossDialogueText"></p>
+            <div id="bossChoices">
+                <button id="bossChoiceA"></button>
+                <button id="bossChoiceB"></button>
+            </div>
+        </div>
+
+        <div id="startBattle" style="display:none;">
+            <button id="startBattleBtn" onclick="startBattleClick(this)">
+                Start Battle
+            </button>
+        </div>
+
+
+        <div id="bossHUD" style="display:none;">
+            <p id="bossStatus"></p>
+            <p id="bossPrompt">Wait...</p>
+            <p id="playerStatus">You</p>
+        </div>
+
+        <div class="attackCircleClass">
+            <div id="attackCircle" onclick="attackClick(this)"></div>
+        </div>
+    </div>
+
+
+
+
+    <div id="ost">
+        <audio id="fridge" autoplay loop>
+            <source src="fridge2.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="thudSound">
+            <source src="thud.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="dingSound">
+            <source src="ding.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="codeUnlocked">
+            <source src="code unlocked.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
