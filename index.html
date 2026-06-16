@@ -8,20 +8,281 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body style="background-image: url('index.jpg');">
+<body>
     <div id="fade"></div>
-    <a href="hallway.html" class="velkommen">Velkommen</a>
 
-    <button id="resetGame">Erase all data</button>
+    <div id="inventory" style="display:none;">
+        <h3>Inventory</h3>
+        <ul id="inventoryList"></ul>
+    </div>
 
 
+    <!-- Every ambient + sound effect lives in one bank now -->
     <div id="ost">
-        <audio id="crickets" autoplay loop>
+        <audio id="crickets" loop>
             <source src="crickets.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="oldMovieProjector" loop>
+            <source src="Old Movie Projector.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="fridge" loop>
+            <source src="fridge.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="fridge2" loop>
+            <source src="fridge2.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="ambienceBass" loop>
+            <source src="ambience bass.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="thudSound">
+            <source src="thud.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="dingSound">
+            <source src="ding.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="codeUnlocked">
+            <source src="code unlocked.mp3" type="audio/mpeg">
         </audio>
     </div>
 
+
+    <!-- Start -->
+    <section class="room active" data-room="index">
+        <a class="velkommen" onclick="goTo('hallway')">Velkommen</a>
+        <button id="resetGame">Erase all data</button>
+    </section>
+
+
+    <!-- Hallway -->
+    <section class="room" data-room="hallway">
+        <a class="room1" onclick="goTo('room1')">Room</a>
+        <a class="room2" onclick="goTo('room2')">Room2</a>
+        <a class="bedroom" onclick="goTo('bedroom')">Bedroom</a>
+        <a class="darkhallway" onclick="goTo('darkhallway')">Dark Hallway</a>
+        <a class="back" onclick="goTo('index')">Back</a>
+    </section>
+
+
+    <!-- Room 1 -->
+    <section class="room" data-room="room1">
+        <a class="back" onclick="goTo('hallway')">Back</a>
+        <a class="mirror" onclick="goTo('game')">Look</a>
+        <a class="backroom" onclick="goTo('backroom')">Enter?</a>
+    </section>
+
+
+    <!-- Room 2 (kroko) -->
+    <section class="room" data-room="room2">
+        <div id="krokoSpill">
+            <div id="krokobox">
+                <span id="krokoRound"></span>
+                <div id="krokoTimer"><div id="krokoTimerBar"></div></div>
+                <div id="krokoCompare">
+                    <span id="tall1">9</span>
+                    <span id="krokoSymbol">?</span>
+                    <span id="tall2">8</span>
+                </div>
+                <div id="krokoButtons">
+                    <button class="krokoBtn">&lt;</button>
+                    <button class="krokoBtn">=</button>
+                    <button class="krokoBtn">&gt;</button>
+                </div>
+                <span id="krokoText"></span>
+            </div>
+        </div>
+        <a class="back" onclick="goTo('hallway')">Back</a>
+    </section>
+
+
+    <!-- Bedroom -->
+    <section class="room" data-room="bedroom">
+        <a class="back" onclick="goTo('hallway')">Back</a>
+
+        <div id="bedroomScript">
+            <a class="safe" onclick="goTo('safe')">Safe</a>
+            <div id="journal" class="interactable">Journal</div>
+            <div id="journalBox" class="hidden">
+                <p>Safe code is Shadows</p>
+                <button id="journalClose">Close</button>
+            </div>
+        </div>
+
+        <div class="pictureJournal">
+            <img id="journalImg" src="journal.png" style="display:none;">
+        </div>
+    </section>
+
+
+    <!-- Safe -->
+    <section class="room" data-room="safe">
+        <a class="back" onclick="goTo('bedroom')">Back</a>
+
+        <div id="safeScript">
+            <input id="safeInput" placeholder="Enter word" />
+            <p id="safeMessage"></p>
+        </div>
+    </section>
+
+
+    <!-- Dark Hallway -->
+    <section class="room" data-room="darkhallway">
+        <a onclick="goTo('codes')">Password</a>
+        <a class="back" onclick="goTo('hallway')">Back</a>
+    </section>
+
+
+    <!-- Codes -->
+    <section class="room" data-room="codes">
+        <div id="codes">
+            <h1 class="passwordTextAbove">Password</h1>
+            <input type="text" id="password" autocomplete="off">
+            <div id="message"></div>
+        </div>
+        <a class="back" onclick="goTo('darkhallway')">Back</a>
+    </section>
+
+
+    <!-- Mirror minigame -->
+    <section class="room" data-room="game">
+        <div id="hud">
+            <span id="sealed">SEALED: 0 / 10</span>
+            <span id="shatter">SHATTER: 0 / 5</span>
+        </div>
+
+        <div id="mirror">
+            <div id="playArea"></div>
+            <div id="mirrorResult"></div>
+        </div>
+
+        <a class="back" onclick="goTo('room1')">Back</a>
+    </section>
+
+
+    <!-- Backroom (Sarah) -->
+    <section class="room" data-room="backroom">
+        <a id="sarahBack" class="back" onclick="goTo('room1')">Back</a>
+
+        <div id="dialogueBox">
+            <p id="dialogueText"></p>
+            <div id="choices" style="display:none;">
+                <button id="choiceA"></button>
+                <button id="choiceB"></button>
+            </div>
+        </div>
+
+        <div class="pictureSarah">
+            <img id="sarahChained" src="sarahChained.png" style="display:none;">
+            <img id="sarahLookDown" src="sarahLookDown.png" style="display:none;">
+            <img id="sarahLook" src="sarahLook.png" style="display:none;">
+            <img id="sarahRoom" src="sarahRoom.png" style="display:none;">
+            <img id="indexPic" src="index.jpg" style="display:none;">
+        </div>
+    </section>
+
+
+    <!-- Therapy (good) -->
+    <section class="room" data-room="therapy">
+        <div id="therapyRoom">
+            <div class="inspectables">
+                <span class="inspect" data-id="bookshelf">Bookshelf</span>
+                <span class="inspect" data-id="fridgeNote">Note on the fridge</span>
+                <span class="inspect" data-id="floor">Scratched floor</span>
+                <span class="inspect door" data-id="hiddenDoor">Hidden door</span>
+            </div>
+
+            <div id="inspectBox" style="display:none;">
+                <p id="inspectText"></p>
+                <p class="hint">(click to close)</p>
+            </div>
+        </div>
+        <a class="back" onclick="goTo('darkhallway')">Back</a>
+    </section>
+
+
+    <!-- Therapy (bad) -->
+    <section class="room" data-room="badTherapy">
+        <div id="badTherapyRoom">
+            <div class="inspectables">
+                <span class="inspect" data-id="painting">Old painting</span>
+                <span class="inspect" data-id="bookshelf">Bookshelf</span>
+                <span class="inspect" data-id="fridgeNote">Note on the fridge</span>
+                <span class="inspect" data-id="floor">Scratched floor</span>
+                <span class="inspect door" data-id="hiddenDoor">Hidden door</span>
+            </div>
+        </div>
+        <a class="back" onclick="goTo('darkhallway')">Back</a>
+    </section>
+
+
+    <!-- Basement boss fight -->
+    <section class="room" data-room="basement">
+        <div id="timer">00:30</div>
+
+        <div id="bossFight">
+            <div id="bossDialogueBox">
+                <p id="bossDialogueText"></p>
+                <div id="bossChoices">
+                    <button id="bossChoiceA"></button>
+                    <button id="bossChoiceB"></button>
+                </div>
+            </div>
+
+            <div id="startBattle" style="display:none;">
+                <button id="startBattleBtn">Start Battle</button>
+            </div>
+
+            <div id="bossBar">
+                <span class="hpLabel">HOMEOWNER</span>
+                <div id="bossHpBar"><div id="bossHpFill"></div></div>
+            </div>
+
+            <div id="bossStage">
+                <div id="bossFigure">
+                    <div class="bossEye left"></div>
+                    <div class="bossEye right"></div>
+                    <div id="bossGrin"></div>
+                </div>
+                <div id="bossDamage"></div>
+            </div>
+
+            <p id="bossPrompt">Wait...</p>
+
+            <div id="playerRow">
+                <span class="hpLabel">YOU</span>
+                <span id="playerHearts"></span>
+            </div>
+
+            <div class="attackCircle">
+                <div id="attackCircle"></div>
+            </div>
+
+            <div id="bossFlash"></div>
+        </div>
+    </section>
+
+
+    <!-- Boss win -->
+    <section class="room" data-room="basementCells">
+        <div class="ending">
+            <p>You unlock the cells. The others follow you out into the morning light.</p>
+            <a onclick="goTo('index')">Play again</a>
+        </div>
+    </section>
+
+
+    <!-- Boss loss -->
+    <section class="room" data-room="basementFail">
+        <div class="ending">
+            <p>Everything goes dark.</p>
+            <a onclick="goTo('index')">Try again</a>
+        </div>
+    </section>
+
+
     <script src="script.js"></script>
+    <script src="dialogue.js"></script>
+    <script src="puzzles.js"></script>
+    <script src="minigames.js"></script>
 </body>
 
 </html>

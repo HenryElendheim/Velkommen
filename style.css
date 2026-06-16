@@ -1,6 +1,11 @@
+html {
+    height: 100%;
+}
+
 body {
     height: 100%;
     margin: 0;
+    overflow: hidden;
     font-family: Arial, Helvetica, sans-serif;
     background-size: contain;
     background-position: center;
@@ -219,44 +224,89 @@ body {
 
 
 /* krokospill */
-.numR {
-    position: fixed;
-    top: 55%;
-    left: 50%;
-
-    text-align: center;
-    display: flex;
-    opacity: 0.9;
-}
-
-.numL {
-    position: fixed;
-    top: 45%;
-    left: 50%;
-
-    text-align: center;
-    display: flex;
-    opacity: 0.9;
-}
-
-.krokoInput {
+#krokobox {
     position: fixed;
     top: 50%;
     left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+#krokoRound {
+    font-size: 20px;
+    opacity: 0.8;
+}
+
+#krokoTimer {
+    width: 260px;
+    height: 10px;
 
     background: #111;
     border: 2px solid #444;
     border-radius: 6px;
-
-    width: 5vh;
-
-    color: white;
-    font-size: 26px;
-    text-align: center;
+    overflow: hidden;
 }
 
-.krokoInput::placeholder {
-    color: #666;
+#krokoTimerBar {
+    width: 100%;
+    height: 100%;
+    background: darkred;
+}
+
+#krokoCompare {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    font-size: 70px;
+    font-weight: bold;
+}
+
+#krokoSymbol {
+    width: 55px;
+    text-align: center;
+    color: red;
+}
+
+#krokoButtons {
+    display: flex;
+    gap: 16px;
+}
+
+.krokoBtn {
+    width: 72px;
+    height: 72px;
+
+    background: #111;
+    border: 2px solid #444;
+    border-radius: 10px;
+
+    color: white;
+    font-size: 34px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.05s;
+}
+
+.krokoBtn:hover:enabled {
+    border-color: red;
+}
+
+.krokoBtn:active:enabled {
+    transform: scale(0.93);
+}
+
+.krokoBtn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+#krokoText {
+    font-size: 24px;
+    min-height: 28px;
 }
 
 
@@ -422,7 +472,7 @@ input {
 /* Mirror Clicker game */
 #mirror {
     width: 35%;
-    height: 90%;
+    height: 90vh;
     margin: 40px 33% 0px auto;
     position: relative;
     background: black hidden;
@@ -439,32 +489,59 @@ input {
     height: 100%;
 }
 
-#target {
+/* a fracture spreading across the glass — grow time matches GROW_TIME in js */
+.crack {
     position: absolute;
-    left: 50%;
-    top: 37%;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    background: rgba(175, 66, 66, 0.185);
-    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    color: #fff;
+    cursor: pointer;
+    transform: translate(-50%, -50%) scale(0.3);
+    transition: transform 2200ms linear, opacity 0.2s;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
 }
 
-#circle {
+.crack svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.crack.danger {
+    color: #ff4040;
+    filter: drop-shadow(0 0 6px rgba(255, 60, 60, 0.7));
+}
+
+.crack.locked {
+    color: rgba(180, 60, 60, 0.45);
+    filter: none;
+    cursor: default;
+}
+
+#mirrorResult {
     position: absolute;
-    width: 300px;
-    height: 300px;
-    border: 3px solid red;
-    border-radius: 50%;
-    top: 50%;
+    top: 42%;
     left: 50%;
     transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+    pointer-events: none;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+    display: none;
 }
 
+@keyframes mirrorShake {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-4px, 2px); }
+    50% { transform: translate(3px, -3px); }
+    75% { transform: translate(-2px, 3px); }
+}
 
-/* Add cracked mirror when ive drawn it */
-.crack {
-    background-image: url("crack.png");
+#mirror.shake {
+    animation: mirrorShake 0.18s;
 }
 
 #hud {
@@ -574,38 +651,10 @@ input {
 
 
 /* Boss fight */
-#bossHUD {
-    position: absolute;
-    top: 10%;
-    left: 50%;
-    transform: translateX(-50%);
-    color: white;
-    font-family: monospace;
-    font-size: 24px;
-    text-align: center;
+#bossFight {
+    position: fixed;
+    inset: 0;
 }
-
-#attackCircle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100px;
-    height: 100px;
-    background: rgba(255, 0, 0, 0.6);
-    border-radius: 50%;
-    transform: translate(-50%, -50%) scale(1);
-    cursor: pointer;
-    display: none;
-    z-index: 1;
-}
-
-.attackCircle {
-    position: relative;
-    width: 100%;
-    height: 100%;
-}
-
-
 
 #bossDialogueBox {
     display: block;
@@ -622,14 +671,12 @@ input {
     max-width: 80%;
     font-size: 28px;
     font-family: monospace;
-    z-index: 1;
+    z-index: 5;
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
 }
-
-
 
 #bossChoices button {
     margin: 5px;
@@ -645,29 +692,336 @@ input {
     background: red;
 }
 
-#bossHUD {
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(78, 0, 0, 0.8);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
-    text-align: center;
-    z-index: 1;
-    user-select: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-}
-
-#attackCircle {
-    margin: 20px auto;
+#startBattle {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
 }
 
 #startBattle button {
-    margin: 200px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 18px 40px;
+    font-size: 24px;
+    font-family: monospace;
+    letter-spacing: 2px;
+    background: darkred;
+    color: white;
+    border: 2px solid red;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+#startBattle button:hover {
+    background: red;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+}
+
+/* boss health bar (top) */
+.hpLabel {
+    font-family: monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #ff6b6b;
+    text-shadow: 0 0 6px rgba(255, 0, 0, 0.5);
+}
+
+#bossBar {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+}
+
+#bossHpBar {
+    width: 360px;
+    max-width: 80vw;
+    height: 20px;
+    background: #1a0000;
+    border: 2px solid #661111;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.3);
+}
+
+#bossHpFill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff3b3b, #8b0000);
+    transition: width 0.3s ease;
+}
+
+#bossHpFill.low {
+    animation: hpFlash 0.5s infinite;
+}
+
+/* the homeowner */
+#bossStage {
+    position: fixed;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    text-align: center;
+    z-index: 1;
+}
+
+#bossFigure {
+    position: relative;
+    width: 220px;
+    height: 250px;
+    margin: 0 auto;
+    background: radial-gradient(ellipse at 50% 42%, #2c2c2c 0%, #0c0c0c 56%, rgba(0, 0, 0, 0) 72%);
+    border-radius: 50% 50% 46% 46%;
+    box-shadow: 0 0 70px 25px rgba(60, 0, 0, 0.55);
+    animation: bossBreathe 3s ease-in-out infinite;
+}
+
+.bossEye {
+    position: absolute;
+    top: 33%;
+    width: 26px;
+    height: 18px;
+    background: radial-gradient(circle, #ff5a5a 0%, #c40000 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 14px 4px rgba(255, 30, 30, 0.8);
+    animation: eyeGlow 1.6s ease-in-out infinite;
+}
+
+.bossEye.left {
+    left: 32%;
+    transform: translateX(-50%) rotate(12deg);
+}
+
+.bossEye.right {
+    right: 32%;
+    transform: translateX(50%) rotate(-12deg);
+}
+
+#bossGrin {
+    position: absolute;
+    top: 57%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 24px;
+    background: #d8c9b0;
+    opacity: 0.85;
+    clip-path: polygon(0 0, 100% 0, 100% 40%, 92% 100%, 84% 40%, 75% 100%, 66% 40%, 58% 100%, 50% 40%, 42% 100%, 33% 40%, 25% 100%, 16% 40%, 8% 100%, 0 40%);
+}
+
+#bossDamage {
+    position: absolute;
+    top: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: monospace;
+    font-size: 40px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 8px red;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#bossDamage.show {
+    animation: floatUp 0.7s ease-out;
+}
+
+/* status text */
+#bossPrompt {
+    position: fixed;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    display: none;
+    font-family: monospace;
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #ddd;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    z-index: 2;
+}
+
+#bossPrompt.attack {
+    color: #ff4040;
+    text-shadow: 0 0 14px red;
+    animation: promptPop 0.2s;
+}
+
+#bossPrompt.hit {
+    color: #6dff6d;
+    text-shadow: 0 0 12px #0f0;
+    animation: promptPop 0.2s;
+}
+
+#bossPrompt.miss {
+    color: #ff4040;
+    text-shadow: 0 0 14px red;
+}
+
+#bossPrompt.win {
+    color: #ffd24a;
+    text-shadow: 0 0 16px #ffae00;
+}
+
+/* player hearts (bottom) */
+#playerRow {
+    position: fixed;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+}
+
+#playerHearts {
+    font-size: 26px;
+    letter-spacing: 4px;
+}
+
+#playerHearts.shake {
+    animation: heartsShake 0.4s;
+}
+
+/* attack target */
+.attackCircle {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+#attackCircle {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 80, 80, 0.95) 0%, rgba(200, 0, 0, 0.6) 70%);
+    border: 3px solid #fff;
+    box-shadow: 0 0 22px 6px rgba(255, 0, 0, 0.6);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    pointer-events: auto;
+    display: none;
+}
+
+#attackCircle::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border: 3px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    animation: targetPing 0.9s ease-out infinite;
+}
+
+/* shown once the battle starts */
+#bossFight.fighting #bossBar,
+#bossFight.fighting #playerRow {
+    display: flex;
+}
+
+#bossFight.fighting #bossStage,
+#bossFight.fighting #bossPrompt {
+    display: block;
+}
+
+#bossFigure.hit {
+    animation: bossHit 0.25s;
+}
+
+#bossFigure.lunge {
+    animation: bossLunge 0.45s ease-out;
+}
+
+#bossFigure.dead {
+    animation: bossDie 1.2s ease-in forwards;
+}
+
+/* red damage flash */
+#bossFlash {
+    position: fixed;
+    inset: 0;
+    background: red;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+
+#bossFlash.flash {
+    animation: redFlash 0.4s ease-out;
+}
+
+@keyframes bossBreathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+@keyframes eyeGlow {
+    0%, 100% { opacity: 0.8; box-shadow: 0 0 10px 3px rgba(255, 30, 30, 0.7); }
+    50% { opacity: 1; box-shadow: 0 0 20px 7px rgba(255, 30, 30, 0.95); }
+}
+
+@keyframes bossHit {
+    0% { transform: scale(1); filter: brightness(1); }
+    30% { transform: scale(1.08) translateY(-6px); filter: brightness(3); }
+    100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes bossLunge {
+    0% { transform: scale(1) translateY(0); }
+    40% { transform: scale(1.15) translateY(16px); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes bossDie {
+    0% { transform: scale(1) rotate(0); opacity: 1; filter: grayscale(0); }
+    100% { transform: scale(0.7) rotate(18deg) translateY(90px); opacity: 0; filter: grayscale(1) brightness(0.4); }
+}
+
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-50px); }
+}
+
+@keyframes targetPing {
+    0% { transform: scale(0.7); opacity: 0.9; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes redFlash {
+    0% { opacity: 0.55; }
+    100% { opacity: 0; }
+}
+
+@keyframes hpFlash {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.7); }
+}
+
+@keyframes heartsShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+@keyframes promptPop {
+    0% { transform: translateX(-50%) scale(0.6); }
+    60% { transform: translateX(-50%) scale(1.15); }
+    100% { transform: translateX(-50%) scale(1); }
 }
 
 
@@ -772,4 +1126,36 @@ input {
 
 .panic-shake-fast {
     animation: shake 0.75s infinite, pulseColorFast 0.5s infinite;
+}
+
+
+
+
+/* One page now, so each room is a section we show one at a time */
+.room {
+    display: none;
+}
+
+.room.active {
+    display: block;
+}
+
+
+.ending {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    text-align: center;
+    font-family: monospace;
+    font-size: 24px;
+}
+
+.ending a {
+    position: static;
+    transform: none;
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 20px;
 }
